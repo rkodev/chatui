@@ -188,6 +188,7 @@ slint::slint! {
                                 }
                                 Button {
                                     text: "Open";
+                                    icon-kind: 40;
                                     accessible-label: "Open " + entry.label;
                                     quiet: true;
                                     enabled: !root.busy;
@@ -210,6 +211,7 @@ slint::slint! {
                 }
                 if (root.providers.length > 0) : Button {
                     text: "Forget all keys";
+                    icon-kind: 12;
                     danger: true;
                     quiet: true;
                     enabled: !root.busy;
@@ -217,6 +219,7 @@ slint::slint! {
                 }
                 if (!root.confirm-label.is-empty) : Button {
                     text: "Cancel";
+                    icon-kind: 9;
                     quiet: true;
                     enabled: !root.busy;
                     clicked => { root.cancel-confirmation(); }
@@ -237,7 +240,7 @@ slint::slint! {
                 VerticalLayout {
                 spacing: 14px;
                 alignment: start;
-                if (root.compact) : Button { text: "All providers"; quiet: true; enabled: !root.busy; clicked => { root.back-to-list(); } }
+                if (root.compact) : Button { text: "All providers"; icon-kind: 37; quiet: true; enabled: !root.busy; clicked => { root.back-to-list(); } }
                 if (root.busy) : Text { text: "Connecting to your provider..."; color: Design.colors(root.dark).accent; wrap: word-wrap; accessible-live-region: polite; }
                 Text { text: root.detail-label; font-size: 24px; font-weight: 700; wrap: word-wrap; }
                 Text { text: root.detail-preset + " · " + root.detail-status; font-size: 12px; color: Design.colors(root.dark).muted; wrap: word-wrap; }
@@ -258,8 +261,8 @@ slint::slint! {
                 }
                 HorizontalLayout {
                     spacing: 8px;
-                    Button { text: "Test connection"; enabled: !root.busy; clicked => { root.test-connection(); } }
-                    Button { text: "Browse models"; primary: true; enabled: !root.busy; clicked => { root.open-models(); } }
+                    Button { text: "Test connection"; icon-kind: 22; enabled: !root.busy; clicked => { root.test-connection(); } }
+                    Button { text: "Browse models"; icon-kind: 47; primary: true; enabled: !root.busy; clicked => { root.open-models(); } }
                 }
                 Text { text: root.detail-model-count-text; font-size: 12px; color: Design.colors(root.dark).muted; }
                 if (root.detail-key-present) : VerticalLayout {
@@ -280,17 +283,17 @@ slint::slint! {
                         text: root.rotate-key-input;
                         edited(text) => { root.rotate-key-input = text; }
                     }
-                    Button { text: root.detail-key-present ? "Rotate key" : "Add key"; primary: true; enabled: !root.busy && !root.rotate-key-input.is-empty; clicked => { root.rotate-key(root.rotate-key-input); } }
+                    Button { text: root.detail-key-present ? "Rotate key" : "Add key"; icon-kind: 14; primary: true; enabled: !root.busy && !root.rotate-key-input.is-empty; clicked => { root.rotate-key(root.rotate-key-input); } }
                 Text { text: "Connection details"; font-weight: 600; }
                 Text { text: "Browser CORS: " + root.detail-cors; wrap: word-wrap; font-size: 12px; color: Design.colors(root.dark).muted; }
                 Text { text: "Manage connection"; font-weight: 600; }
                 if (!root.confirm-label.is-empty) : Text { text: root.confirm-label; color: Design.colors(root.dark).warning; wrap: word-wrap; }
                 HorizontalLayout {
                     spacing: 8px;
-                    Button { text: "Forget key"; quiet: true; danger: true; enabled: !root.busy && root.detail-key-present; clicked => { root.forget-key(); } }
-                    Button { text: "Delete provider"; quiet: true; danger: true; enabled: !root.busy; clicked => { root.delete-provider(); } }
+                    Button { text: "Forget key"; icon-kind: 12; quiet: true; danger: true; enabled: !root.busy && root.detail-key-present; clicked => { root.forget-key(); } }
+                    Button { text: "Delete provider"; icon-kind: 12; quiet: true; danger: true; enabled: !root.busy; clicked => { root.delete-provider(); } }
                 }
-                if (!root.confirm-label.is-empty) : Button { text: "Cancel"; quiet: true; enabled: !root.busy; clicked => { root.cancel-confirmation(); } }
+                if (!root.confirm-label.is-empty) : Button { text: "Cancel"; icon-kind: 9; quiet: true; enabled: !root.busy; clicked => { root.cancel-confirmation(); } }
                 }
                 }
             }
@@ -309,7 +312,7 @@ slint::slint! {
                 VerticalLayout {
                 spacing: 12px;
                 alignment: start;
-                if (root.compact) : Button { text: "All providers"; quiet: true; enabled: !root.busy; clicked => { root.cancel-form(); } }
+                if (root.compact) : Button { text: "All providers"; icon-kind: 37; quiet: true; enabled: !root.busy; clicked => { root.cancel-form(); } }
                 if (root.busy) : Text { text: "Connecting to your provider..."; color: Design.colors(root.dark).accent; wrap: word-wrap; accessible-live-region: polite; }
                 Text { text: root.form-title; font-size: 22px; font-weight: 700; wrap: word-wrap; }
                 Text { text: "Connect an OpenAI-compatible endpoint. You stay in control of your keys and models."; font-size: 12px; color: Design.colors(root.dark).muted; wrap: word-wrap; }
@@ -374,8 +377,8 @@ slint::slint! {
                 }
                 HorizontalLayout {
                     spacing: 8px;
-                    Button { text: root.busy ? "Connecting..." : "Save provider"; primary: true; enabled: !root.busy; clicked => { root.save-provider(); } }
-                    Button { text: "Cancel"; quiet: true; enabled: !root.busy; clicked => { root.cancel-form(); } }
+                    Button { text: root.busy ? "Connecting..." : "Save provider"; icon-kind: 14; primary: true; enabled: !root.busy; clicked => { root.save-provider(); } }
+                    Button { text: "Cancel"; icon-kind: 9; quiet: true; enabled: !root.busy; clicked => { root.cancel-form(); } }
                 }
                 }
                 }

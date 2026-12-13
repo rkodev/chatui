@@ -12,12 +12,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
@@ -44,10 +47,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.chatui.core.backup.sync.DELETE_REMOTE_CONFIRMATION
 import dev.chatui.core.designsystem.BannerSeverity
+import dev.chatui.core.designsystem.ChatIcons
 import dev.chatui.core.designsystem.GroupedList
 import dev.chatui.core.designsystem.GroupedSection
 import dev.chatui.core.designsystem.InlineBanner
@@ -341,6 +346,7 @@ fun BackupSettingsScreen(
                     PrimaryButton(
                         text = "Done",
                         onClick = complete,
+                        icon = ChatIcons.Check,
                         enabled = state.enabled && state.firstBackupCompleted && !busy &&
                             !state.configurationEdited && state.error == null,
                         modifier = Modifier.fillMaxWidth().testTag(BackupSettingsTestTags.SetupComplete),
@@ -423,6 +429,7 @@ private fun BackupConfiguration(
             SecondaryButton(
                 text = if (state.busy == BackupAction.TEST) "Testing..." else "Test connection",
                 onClick = onTestConnection,
+                icon = ChatIcons.Refresh,
                 enabled = !busy,
                 modifier = Modifier.fillMaxWidth().testTag(BackupSettingsTestTags.TestConnection),
             )
@@ -455,6 +462,7 @@ private fun BackupConfiguration(
                     },
                     onClick = { onEnableChanged(true) },
                     enabled = !busy,
+                    icon = ChatIcons.Backup,
                     modifier = Modifier.fillMaxWidth().testTag(BackupSettingsTestTags.ApplyConfiguration),
                 )
             }
@@ -525,6 +533,7 @@ private fun BackupOverview(
                 text = "Set up encrypted backup",
                 onClick = onConfigure,
                 enabled = !busy,
+                icon = ChatIcons.Backup,
                 modifier = Modifier.fillMaxWidth().padding(dimens.cardPadding)
                     .focusRequester(configurationFocus).testTag(BackupSettingsTestTags.Configure),
             )
@@ -557,6 +566,7 @@ private fun BackupOverview(
                 text = if (state.busy == BackupAction.BACKUP) "Backing up..." else "Back up now",
                 onClick = onBackupNow,
                 enabled = canRun,
+                icon = ChatIcons.Backup,
                 modifier = Modifier.fillMaxWidth().testTag(BackupSettingsTestTags.BackupNow),
             )
             if (state.configurationEdited) Text(
@@ -568,7 +578,15 @@ private fun BackupOverview(
                 enabled = canRun,
                 modifier = Modifier.heightIn(min = dimens.touchTargetMin)
                     .testTag(BackupSettingsTestTags.RestoreMerge),
-            ) { Text(if (state.busy == BackupAction.RESTORE) "Restoring..." else "Restore from backup (merge)") }
+            ) {
+                Icon(
+                    imageVector = ChatIcons.FileDownload,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(dimens.space2))
+                Text(if (state.busy == BackupAction.RESTORE) "Restoring..." else "Restore from backup (merge)")
+            }
         }
         SettingsRow(
             label = "Configuration",
@@ -621,13 +639,31 @@ private fun BackupOverview(
                 enabled = canRun,
                 modifier = Modifier.heightIn(min = dimens.touchTargetMin)
                     .testTag(BackupSettingsTestTags.RestoreReplace),
-            ) { Text("Restore and replace local data", color = colors.danger) }
+            ) {
+                Icon(
+                    imageVector = ChatIcons.FileDownload,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                    tint = colors.danger,
+                )
+                Spacer(Modifier.width(dimens.space2))
+                Text("Restore and replace local data", color = colors.danger)
+            }
             TextButton(
                 onClick = onRequestDeleteRemote,
                 enabled = canRun,
                 modifier = Modifier.heightIn(min = dimens.touchTargetMin)
                     .testTag(BackupSettingsTestTags.DeleteRemote),
-            ) { Text("Delete remote backup", color = colors.danger) }
+            ) {
+                Icon(
+                    imageVector = ChatIcons.Trash,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                    tint = colors.danger,
+                )
+                Spacer(Modifier.width(dimens.space2))
+                Text("Delete remote backup", color = colors.danger)
+            }
         }
     }
 }

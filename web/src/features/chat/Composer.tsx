@@ -429,10 +429,12 @@ export function Composer({ session }: ComposerProps) {
           <div className="composer__dialog-actions">
             <DialogClose asChild>
               <Button variant="secondary" size="sm">
+                <Icon name="close" size={14} />
                 Cancel
               </Button>
             </DialogClose>
             <Button size="sm" onClick={() => void handleRemoveUnsupportedAndSend()}>
+              <Icon name="paperclip" size={14} />
               Remove and send
             </Button>
           </div>

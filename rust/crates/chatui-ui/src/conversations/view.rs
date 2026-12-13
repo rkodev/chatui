@@ -116,6 +116,7 @@ slint::slint! {
 
                 Button {
                     text: root.archived ? "Show active" : "Show archived";
+                    icon-kind: 11;
                     enabled: !root.busy;
                     clicked => { root.toggle-archived(); }
                 }
@@ -134,12 +135,14 @@ slint::slint! {
 
                 Button {
                     text: "Search";
+                    icon-kind: 10;
                     enabled: !root.busy;
                     clicked => { root.search(); }
                 }
 
                 Button {
                     text: "Clear search";
+                    icon-kind: 9;
                     clicked => { root.clear-search(); }
                 }
             }
@@ -233,6 +236,7 @@ slint::slint! {
 
                     Button {
                         text: "Undo";
+                        icon-kind: 22;
                         clicked => { root.undo-delete(); }
                     }
                 }
@@ -258,12 +262,14 @@ slint::slint! {
 
                     Button {
                         text: "Save";
+                        icon-kind: 14;
                         enabled: !root.busy;
                         clicked => { root.commit-rename(); }
                     }
 
                     Button {
                         text: "Cancel";
+                        icon-kind: 9;
                         clicked => { root.cancel-rename(); }
                     }
                 }
@@ -385,6 +391,7 @@ slint::slint! {
 
             if (root.can-load-more) : Button {
                 text: "Load more";
+                icon-kind: 26;
                 enabled: !root.busy;
                 clicked => { root.load-more(); }
             }

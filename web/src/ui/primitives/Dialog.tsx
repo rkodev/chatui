@@ -1,5 +1,6 @@
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { forwardRef, type ComponentPropsWithoutRef, type ComponentRef, type ReactNode } from 'react'
+import { Icon } from '../Icon'
 import './primitives.css'
 
 export const Dialog = DialogPrimitive.Root
@@ -47,7 +48,7 @@ export const DialogContent = forwardRef<
         {children}
         {showCloseButton ? (
           <DialogPrimitive.Close className="ui-dialog__close" aria-label="Close dialog">
-            <span aria-hidden="true">×</span>
+            <Icon name="close" size={16} />
           </DialogPrimitive.Close>
         ) : null}
       </DialogPrimitive.Content>

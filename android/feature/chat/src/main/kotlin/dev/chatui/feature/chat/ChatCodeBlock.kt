@@ -14,11 +14,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.WrapText
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
@@ -42,6 +37,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import dev.chatui.core.designsystem.ChatIcons
 import dev.chatui.core.designsystem.LocalChatUiColors
 import dev.chatui.core.designsystem.LocalDimens
 import dev.chatui.core.designsystem.LocalIsDarkTheme
@@ -137,7 +133,7 @@ fun ChatCodeBlock(
                         },
                 ) {
                     Icon(
-                        imageVector = if (wrapped) Icons.Rounded.Code else Icons.Rounded.WrapText,
+                        imageVector = if (wrapped) ChatIcons.Code else ChatIcons.Wrap,
                         contentDescription = null,
                         tint = colors.fgSecondary,
                     )
@@ -160,7 +156,7 @@ fun ChatCodeBlock(
                         },
                 ) {
                     Icon(
-                        imageVector = if (copied) Icons.Rounded.Check else Icons.Rounded.ContentCopy,
+                        imageVector = if (copied) ChatIcons.Check else ChatIcons.Copy,
                         contentDescription = null,
                         tint = colors.fgSecondary,
                     )

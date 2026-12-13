@@ -26,9 +26,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -59,6 +56,7 @@ import coil3.compose.SubcomposeAsyncImage
 import coil3.request.ImageRequest
 import dev.chatui.core.database.attachment.formatAttachmentSize
 import dev.chatui.core.designsystem.BannerSeverity
+import dev.chatui.core.designsystem.ChatIcons
 import dev.chatui.core.designsystem.InlineBanner
 import dev.chatui.core.designsystem.LocalChatUiColors
 import dev.chatui.core.designsystem.LocalDimens
@@ -402,7 +400,7 @@ private fun ReasoningDisclosure(
             horizontalArrangement = Arrangement.spacedBy(dimens.space1),
         ) {
             Icon(
-                imageVector = if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                imageVector = if (expanded) ChatIcons.ChevronUp else ChatIcons.ChevronDown,
                 contentDescription = null,
                 tint = colors.fgMuted,
                 modifier = Modifier.size(18.dp),

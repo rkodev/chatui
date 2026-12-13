@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { DataControlsServiceLike } from './dataControlsService'
+import { Icon } from '../../ui/Icon'
 import './settings.css'
 
 export const CLEAR_ALL_CONFIRMATION = 'DELETE ALL DATA'
@@ -62,9 +63,8 @@ export function DataClearPanel({
     <div className="settings-screen__panel" aria-labelledby="data-clear-title">
       <h3 id="data-clear-title">Clear all data</h3>
       <p className="settings-screen__warning" role="note">
-        This permanently deletes conversations, messages, attachments, providers, models, and
-        stored API keys from this device. Appearance and chat preferences are kept. This cannot be
-        undone.
+        This permanently deletes conversations, messages, attachments, providers, models, and stored
+        API keys from this device. Appearance and chat preferences are kept. This cannot be undone.
       </p>
 
       <label className="settings-screen__field" htmlFor="clear-all-confirmation">
@@ -87,6 +87,7 @@ export function DataClearPanel({
           disabled={!confirmed || busy}
           onClick={handleClear}
         >
+          <Icon name="trash" size={15} />
           {busy ? 'Clearing…' : 'Clear all data'}
         </button>
         {phrase !== '' && !busy && (
@@ -95,6 +96,7 @@ export function DataClearPanel({
             className="ui-button ui-button--ghost ui-button--md"
             onClick={() => setPhrase('')}
           >
+            <Icon name="close" size={15} />
             Cancel
           </button>
         )}

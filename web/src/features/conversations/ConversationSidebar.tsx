@@ -161,18 +161,26 @@ export function ConversationSidebar({
               className="conversation-sidebar__item-actions"
               aria-label={`Actions for ${conversation.title}`}
             >
-              ⋯
+              <Icon name="more-horizontal" size={16} />
             </Button>
           </MenuTrigger>
           <MenuContent>
             <MenuItem onSelect={() => onTogglePin(conversation)}>
+              <Icon name="pin" size={15} />
               {conversation.pinned ? 'Unpin' : 'Pin'}
             </MenuItem>
             <MenuItem onSelect={() => onToggleArchive(conversation)}>
+              <Icon name="archive" size={15} />
               {conversation.archived ? 'Unarchive' : 'Archive'}
             </MenuItem>
-            <MenuItem onSelect={() => openRename(conversation)}>Rename</MenuItem>
-            <MenuItem onSelect={() => setDeleteTarget(conversation)}>Delete</MenuItem>
+            <MenuItem onSelect={() => openRename(conversation)}>
+              <Icon name="pen" size={15} />
+              Rename
+            </MenuItem>
+            <MenuItem onSelect={() => setDeleteTarget(conversation)}>
+              <Icon name="trash" size={15} />
+              Delete
+            </MenuItem>
           </MenuContent>
         </Menu>
       </li>

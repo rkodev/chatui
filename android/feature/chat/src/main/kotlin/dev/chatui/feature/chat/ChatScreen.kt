@@ -37,9 +37,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -58,6 +55,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.draganddrop.DragAndDropEvent
 import androidx.compose.ui.draganddrop.DragAndDropTarget
 import androidx.compose.ui.draganddrop.toAndroidDragEvent
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -69,6 +67,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import dev.chatui.core.database.attachment.AttachmentInput
 import dev.chatui.core.designsystem.BannerSeverity
+import dev.chatui.core.designsystem.ChatIcons
 import dev.chatui.core.designsystem.InlineBanner
 import dev.chatui.core.designsystem.IconAction
 import dev.chatui.core.designsystem.LocalChatUiColors
@@ -471,11 +470,11 @@ private fun ChatContent(
                                 )
                             }
                         }
-                        Icon(Icons.Rounded.ExpandMore, contentDescription = null)
+                        Icon(ChatIcons.ChevronDown, contentDescription = null)
                     }
                     Box {
                         IconAction(
-                            icon = Icons.Rounded.MoreVert,
+                            icon = ChatIcons.MoreHorizontal,
                             contentDescription = "More",
                             onClick = { moreMenuExpanded = true },
                             modifier = Modifier.focusRequester(moreFocus).testTag(ChatScreenTestTags.More),
@@ -727,6 +726,11 @@ private fun AvailabilityBanner(
                 } else {
                     onOpenProviders
                 },
+                icon = if (availability.reason == ChatUnavailableReason.MODEL_UNAVAILABLE) {
+                    ChatIcons.Sliders
+                } else {
+                    ChatIcons.Providers
+                },
                 modifier = Modifier.testTag(ChatScreenTestTags.OpenProviders),
             )
         },
@@ -740,10 +744,15 @@ private data class AvailabilityCopy(
     val action: String,
 )
 
+private data class SuggestedPrompt(
+    val text: String,
+    val icon: ImageVector,
+)
+
 private val SUGGESTED_PROMPTS = listOf(
-    "Summarize a document",
-    "Brainstorm ideas",
-    "Explain a concept",
+    SuggestedPrompt("Summarize a document", ChatIcons.File),
+    SuggestedPrompt("Brainstorm ideas", ChatIcons.Sparkles),
+    SuggestedPrompt("Explain a concept", ChatIcons.Info),
 )
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -777,8 +786,15 @@ private fun EmptyState(
             ) {
                 SUGGESTED_PROMPTS.forEachIndexed { index, prompt ->
                     AssistChip(
-                        onClick = { onPromptSelected(prompt) },
-                        label = { Text(prompt) },
+                        onClick = { onPromptSelected(prompt.text) },
+                        label = { Text(prompt.text) },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = prompt.icon,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        },
                         modifier = Modifier
                             .heightIn(min = dimens.touchTargetMin)
                             .testTag(ChatScreenTestTags.emptyPrompt(index)),

@@ -41,7 +41,9 @@ slint::slint! {
 
     component SettingsSectionButton inherits AppSectionButton {
         in property <string> label;
+        in property <int> section-icon: 0;
         text: root.label;
+        icon-kind: root.section-icon;
     }
 
     export component SettingsWindow inherits Window {
@@ -204,6 +206,7 @@ slint::slint! {
                 for section[index] in root.sections : SettingsSectionButton {
                     label: section.label;
                     active: index == root.active-section;
+                    section-icon: index == 0 ? 27 : index == 1 ? 45 : index == 2 ? 2 : index == 3 ? 47 : index == 4 ? 4 : index == 5 ? 49 : 30;
                     dark: root.dark;
                     clicked => { root.select-section(index); }
                 }
@@ -403,6 +406,7 @@ slint::slint! {
                         Text { text: root.providers-entry-text; wrap: word-wrap; }
                         Button {
                             text: "Manage providers";
+                            icon-kind: 2;
                             clicked => { root.open-providers(); }
                         }
                     }
@@ -414,6 +418,7 @@ slint::slint! {
                         Text { text: root.models-entry-text; wrap: word-wrap; }
                         Button {
                             text: "Manage models";
+                            icon-kind: 47;
                             clicked => { root.open-models(); }
                         }
                     }
@@ -425,6 +430,7 @@ slint::slint! {
                         Text { text: root.data-entry-text; wrap: word-wrap; }
                         Button {
                             text: "Open data settings";
+                            icon-kind: 4;
                             clicked => { root.open-data(); }
                         }
                     }
@@ -625,11 +631,13 @@ slint::slint! {
                             spacing: 8px;
                             Button {
                                 text: "Test connection";
+                                icon-kind: 22;
                                 enabled: !root.backup-busy;
                                 clicked => { root.backup-test-connection(); }
                             }
                             Button {
                                 text: root.backup-enabled ? "Save configuration" : "Enable backup";
+                                icon-kind: 14;
                                 primary: true;
                                 enabled: !root.backup-busy;
                                 clicked => { root.backup-enable(); }
@@ -645,6 +653,7 @@ slint::slint! {
                             }
                             Button {
                                 text: "Discard connection changes";
+                                icon-kind: 9;
                                 quiet: true;
                                 enabled: !root.backup-busy;
                                 clicked => { root.backup-discard-changes(); }
@@ -662,28 +671,33 @@ slint::slint! {
                             spacing: 8px;
                             Button {
                                 text: "Back up now";
+                                icon-kind: 49;
                                 primary: true;
                                 enabled: root.backup-enabled && !root.backup-busy && !root.backup-dirty;
                                 clicked => { root.backup-now(); }
                             }
                             Button {
                                 text: "Restore from backup";
+                                icon-kind: 32;
                                 enabled: root.backup-enabled && !root.backup-busy && !root.backup-dirty;
                                 clicked => { root.backup-restore(); }
                             }
                             Button {
                                 text: "Restore and replace local data";
+                                icon-kind: 32;
                                 enabled: root.backup-enabled && !root.backup-busy && !root.backup-dirty;
                                 clicked => { root.backup-restore-replace(); }
                             }
                             Button {
                                 text: "Delete remote backup";
+                                icon-kind: 12;
                                 danger: true;
                                 enabled: root.backup-enabled && !root.backup-busy && !root.backup-dirty;
                                 clicked => { root.backup-delete-remote(); }
                             }
                             if (root.backup-enabled) : Button {
                                 text: "Disable backup";
+                                icon-kind: 9;
                                 quiet: true;
                                 enabled: !root.backup-busy;
                                 clicked => { root.backup-disable(); }

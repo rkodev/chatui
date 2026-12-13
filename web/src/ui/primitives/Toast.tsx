@@ -1,6 +1,7 @@
 import * as ToastPrimitive from '@radix-ui/react-toast'
 import type { ReactNode } from 'react'
 import { useToastStore, type Toast as ToastRecord } from '../../app/stores'
+import { Icon } from '../Icon'
 import './primitives.css'
 
 export interface ToastProps {
@@ -29,7 +30,7 @@ export function Toast({ toast, onDismiss, duration = 5000 }: ToastProps) {
     >
       <ToastPrimitive.Title className="ui-toast__title">{toast.message}</ToastPrimitive.Title>
       <ToastPrimitive.Close className="ui-toast__close" aria-label="Dismiss notification">
-        <span aria-hidden="true">×</span>
+        <Icon name="close" size={14} />
       </ToastPrimitive.Close>
     </ToastPrimitive.Root>
   )

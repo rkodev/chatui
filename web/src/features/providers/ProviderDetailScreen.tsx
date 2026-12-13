@@ -2,6 +2,7 @@ import { Link, useParams } from '@tanstack/react-router'
 import { useEffect, useState, type FormEvent } from 'react'
 import type { Model, Provider } from '../../domain'
 import { getPreset } from '../../providers/registry'
+import { Icon } from '../../ui/Icon'
 import { Button } from '../../ui/primitives'
 import { formatCors, formatFreeTier, formatRateLimit, formatUsd } from './format'
 import { getProviderKeyMetadata } from './providerService'
@@ -224,6 +225,7 @@ export function ProviderDetailScreen() {
           </p>
         </div>
         <Link to="/settings/providers" className="provider-detail__link">
+          <Icon name="arrow-left" size={15} />
           Back to providers
         </Link>
       </header>
@@ -275,12 +277,8 @@ export function ProviderDetailScreen() {
             : 'This OpenAI-compatible provider uses the shared preset transport. Browser CORS support is provider-specific; blocked discovery falls back to cached or fallback models without stopping chat.'}
         </p>
         {docsUrl && (
-          <a
-            className="provider-detail__link"
-            href={docsUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a className="provider-detail__link" href={docsUrl} target="_blank" rel="noreferrer">
+            <Icon name="external-link" size={15} />
             {preset?.label ?? provider.presetId} documentation
           </a>
         )}
@@ -305,6 +303,7 @@ export function ProviderDetailScreen() {
             disabled={busy !== null || provider.secretId === null}
             onClick={handleValidate}
           >
+            <Icon name="refresh" size={15} />
             Refresh key details
           </Button>
           <Button
@@ -313,6 +312,7 @@ export function ProviderDetailScreen() {
             disabled={busy !== null}
             onClick={handleRefreshModels}
           >
+            <Icon name="refresh" size={15} />
             Refresh models
           </Button>
         </div>
@@ -342,6 +342,7 @@ export function ProviderDetailScreen() {
           </label>
           <div className="provider-detail__actions">
             <Button type="submit" disabled={busy !== null || newKey.trim() === ''}>
+              <Icon name="check" size={15} />
               {busy === 'rotate' ? 'Rotating…' : 'Rotate key'}
             </Button>
           </div>
@@ -351,8 +352,8 @@ export function ProviderDetailScreen() {
       <section className="provider-detail__panel" aria-labelledby="provider-remove-title">
         <h3 id="provider-remove-title">Remove key</h3>
         <p className="provider-detail__muted">
-          Removing the key keeps the provider and its models but disables sending until
-          a new key is added.
+          Removing the key keeps the provider and its models but disables sending until a new key is
+          added.
         </p>
         <div className="provider-detail__actions">
           <Button
@@ -361,18 +362,12 @@ export function ProviderDetailScreen() {
             disabled={busy !== null || provider.secretId === null}
             onClick={handleRemove}
           >
-            {busy === 'remove'
-              ? 'Removing…'
-              : confirmRemove
-                ? 'Confirm removal'
-                : 'Remove key'}
+            <Icon name="trash" size={15} />
+            {busy === 'remove' ? 'Removing…' : confirmRemove ? 'Confirm removal' : 'Remove key'}
           </Button>
           {confirmRemove && (
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={() => setConfirmRemove(false)}
-            >
+            <Button type="button" variant="ghost" onClick={() => setConfirmRemove(false)}>
+              <Icon name="close" size={15} />
               Cancel
             </Button>
           )}
@@ -385,6 +380,7 @@ export function ProviderDetailScreen() {
           {models.length} models are cached for this provider.
         </p>
         <Link to="/settings/models" className="provider-detail__link">
+          <Icon name="sliders" size={15} />
           Manage models and defaults
         </Link>
       </section>

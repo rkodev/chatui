@@ -614,6 +614,7 @@ slint::slint! {
                                     }
                                     Button {
                                         text: "Remove";
+                                        icon-kind: 9;
                                         quiet: true;
                                         dark: root.dark;
                                         min-height: 28px;
@@ -674,12 +675,14 @@ slint::slint! {
                         spacing: 8px;
                         Button {
                             text: "Attach";
+                            icon-kind: 17;
                             quiet: true;
                             dark: root.dark;
                             clicked => { root.attach(); }
                         }
                         Button {
                             text: "Paste image";
+                            icon-kind: 33;
                             quiet: true;
                             dark: root.dark;
                             clicked => { root.paste-image(); }
@@ -687,12 +690,14 @@ slint::slint! {
                         Rectangle { horizontal-stretch: 1; }
                         if (root.streaming || (root.sending && !root.changing-model)) : Button {
                             text: "Stop";
+                            icon-kind: 16;
                             danger: true;
                             dark: root.dark;
                             clicked => { root.stop(); }
                         }
                         if (!root.streaming && (!root.sending || root.changing-model)) : Button {
                             text: root.changing-model ? "Changing model..." : "Send";
+                            icon-kind: 15;
                             primary: true;
                             dark: root.dark;
                             enabled: root.can-send;

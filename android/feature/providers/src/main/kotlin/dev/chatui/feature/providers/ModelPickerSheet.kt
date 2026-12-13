@@ -18,9 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -49,6 +46,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import dev.chatui.core.designsystem.BannerSeverity
+import dev.chatui.core.designsystem.ChatIcons
 import dev.chatui.core.designsystem.EmptyState
 import dev.chatui.core.designsystem.ErrorState
 import dev.chatui.core.designsystem.IconAction
@@ -484,7 +482,7 @@ private fun ModelRow(
                 }
                 if (selected) {
                     Icon(
-                        imageVector = Icons.Rounded.Check,
+                        imageVector = ChatIcons.Check,
                         contentDescription = "Selected",
                         tint = colors.accent,
                         modifier = Modifier
@@ -494,7 +492,7 @@ private fun ModelRow(
                 }
                 Box {
                     IconAction(
-                        icon = Icons.Rounded.MoreVert,
+                        icon = ChatIcons.MoreHorizontal,
                         contentDescription = "Model actions",
                         onClick = { menuExpanded = true },
                         modifier = Modifier.testTag(ModelPickerTestTags.menu(model.id)),

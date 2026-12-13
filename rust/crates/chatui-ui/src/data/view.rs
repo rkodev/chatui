@@ -44,7 +44,9 @@ slint::slint! {
 
     component DataSectionButton inherits AppSectionButton {
         in property <string> label;
+        in property <int> section-icon: 0;
         text: root.label;
+        icon-kind: root.section-icon;
     }
 
     export component DataWindow inherits Window {
@@ -151,6 +153,7 @@ slint::slint! {
                 for section[index] in root.sections : DataSectionButton {
                     label: section.label;
                     active: index == root.active-section;
+                    section-icon: index == 0 ? 4 : index == 1 ? 31 : index == 2 ? 32 : index == 3 ? 12 : index == 4 ? 50 : 49;
                     dark: root.dark;
                     clicked => { root.select-section(index); }
                 }
@@ -257,6 +260,7 @@ slint::slint! {
 
                         Button {
                             text: "Refresh usage";
+                            icon-kind: 22;
                             enabled: root.busy.is-empty && root.external-busy-message.is-empty;
                             clicked => { root.refresh-usage(); }
                         }
@@ -292,6 +296,7 @@ slint::slint! {
 
                         Button {
                             text: "Export all data (JSON)";
+                            icon-kind: 31;
                             primary: true;
                             enabled: root.busy.is-empty && root.external-busy-message.is-empty;
                             clicked => { root.export-all(); }
@@ -322,6 +327,7 @@ slint::slint! {
 
                             Button {
                                 text: "Export conversation";
+                                icon-kind: 31;
                                 enabled: root.busy.is-empty && root.external-busy-message.is-empty;
                                 clicked => { root.export-conversation(); }
                             }
@@ -370,6 +376,7 @@ slint::slint! {
 
                         Button {
                             text: "Choose JSON file";
+                            icon-kind: 19;
                             enabled: root.busy.is-empty && root.external-busy-message.is-empty;
                             clicked => { root.choose-import-file(); }
                         }
@@ -384,6 +391,7 @@ slint::slint! {
 
                         Button {
                             text: "Import archive";
+                            icon-kind: 32;
                             enabled: root.busy.is-empty && root.external-busy-message.is-empty;
                             clicked => { root.import-archive(); }
                         }
@@ -414,6 +422,7 @@ slint::slint! {
 
                         Button {
                             text: "Clear all data";
+                            icon-kind: 12;
                             danger: true;
                             enabled: root.clear-confirmed && root.busy.is-empty && root.external-busy-message.is-empty;
                             clicked => { root.clear-all(); }

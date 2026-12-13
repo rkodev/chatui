@@ -2,6 +2,7 @@ import { lazy, memo, Suspense } from 'react'
 import type { ContentPart, Message, MessageRole, Usage } from '../../domain'
 import { formatUsd } from '../providers/format'
 import { MessageAttachments } from '../attachments'
+import { Icon } from '../../ui/Icon'
 import { Button } from '../../ui/primitives'
 import { describeChatError } from './chatErrorCopy'
 import { MessageActions } from './MessageActions'
@@ -164,6 +165,7 @@ function MessageItemComponent({
                 onClick={() => onRetry(message)}
                 aria-label="Retry response"
               >
+                <Icon name="refresh" size={14} />
                 Retry
               </Button>
             )}

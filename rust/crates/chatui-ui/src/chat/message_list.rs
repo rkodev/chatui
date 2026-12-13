@@ -807,6 +807,7 @@ slint::slint! {
                     }
                     if (message.can-retry) : Button {
                         text: "Retry";
+                        icon-kind: 22;
                         clicked => { root.retry(message.id); }
                     }
                 }
@@ -817,14 +818,17 @@ slint::slint! {
                 alignment: start;
                 if (message.can-copy) : Button {
                     text: "Copy";
+                    icon-kind: 13;
                     clicked => { root.copy(message.id); }
                 }
                 if (message.can-regenerate) : Button {
                     text: "Regenerate";
+                    icon-kind: 22;
                     clicked => { root.regenerate(message.id); }
                 }
                 if (message.can-retry) : Button {
                     text: "Retry";
+                    icon-kind: 22;
                     clicked => { root.retry(message.id); }
                 }
             }
@@ -940,7 +944,7 @@ slint::slint! {
                         color: Design.colors(root.dark).muted;
                         wrap: word-wrap;
                     }
-                    Button { text: "Retry"; clicked => { root.retry(); } }
+                    Button { text: "Retry"; icon-kind: 22; clicked => { root.retry(); } }
                 }
             }
 
@@ -1008,6 +1012,7 @@ slint::slint! {
                             Rectangle { horizontal-stretch: 1; }
                             Button {
                                 text: root.setup-uses-models ? "Choose a model" : "Connect a provider";
+                                icon-kind: root.setup-uses-models ? 6 : 2;
                                 primary: true;
                                 dark: root.dark;
                                 clicked => { root.open-providers(); }
@@ -1020,6 +1025,7 @@ slint::slint! {
                                 row: 0;
                                 col: 0;
                                 text: "Make a plan";
+                                icon-kind: 14;
                                 dark: root.dark;
                                 min-width: 0px;
                                 horizontal-stretch: 1;
@@ -1030,6 +1036,7 @@ slint::slint! {
                                 row: root.width < 520px ? 1 : 0;
                                 col: root.width < 520px ? 0 : 1;
                                 text: "Learn something";
+                                icon-kind: 30;
                                 dark: root.dark;
                                 min-width: 0px;
                                 horizontal-stretch: 1;
@@ -1040,6 +1047,7 @@ slint::slint! {
                                 row: root.width < 520px ? 2 : 0;
                                 col: root.width < 520px ? 0 : 2;
                                 text: "Explore an idea";
+                                icon-kind: 6;
                                 dark: root.dark;
                                 min-width: 0px;
                                 horizontal-stretch: 1;
@@ -1058,6 +1066,7 @@ slint::slint! {
 
                     if (root.has-older || root.loading-older) : Button {
                         text: root.loading-older ? "Loading older messages…" : "Load older messages";
+                        icon-kind: 1;
                         enabled: !root.loading-older;
                         clicked => { root.load-older(); }
                     }

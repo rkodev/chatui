@@ -21,15 +21,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Chat
-import androidx.compose.material.icons.rounded.Backup
-import androidx.compose.material.icons.rounded.ColorLens
-import androidx.compose.material.icons.rounded.Extension
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.Storage
-import androidx.compose.material.icons.rounded.Vibration
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
@@ -66,6 +57,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import dev.chatui.core.datastore.settings.AndroidSettings
 import dev.chatui.core.designsystem.BannerSeverity
+import dev.chatui.core.designsystem.ChatIcons
 import dev.chatui.core.designsystem.GroupedList
 import dev.chatui.core.designsystem.GroupedSection
 import dev.chatui.core.designsystem.InlineBanner
@@ -157,7 +149,7 @@ fun SettingsRootScreen(
                 SettingsRow(
                     label = "Appearance",
                     value = "Theme, text size, and feedback",
-                    icon = Icons.Rounded.Palette,
+                    icon = ChatIcons.Palette,
                     showChevron = true,
                     onClick = onOpenAppearance,
                     modifier = Modifier.testTag(SettingsTestTags.Appearance),
@@ -165,14 +157,14 @@ fun SettingsRootScreen(
                 SettingsRow(
                     label = "Chat defaults",
                     value = "Model, prompt, and behavior",
-                    icon = Icons.AutoMirrored.Rounded.Chat,
+                    icon = ChatIcons.Chat,
                     showChevron = true,
                     onClick = onOpenChatDefaults,
                     modifier = Modifier.testTag(SettingsTestTags.ChatDefaults),
                 )
                 SettingsRow(
                     label = "Providers",
-                    icon = Icons.Rounded.Extension,
+                    icon = ChatIcons.Providers,
                     showChevron = true,
                     onClick = onOpenProviders,
                     modifier = Modifier.testTag(SettingsTestTags.Providers),
@@ -182,14 +174,14 @@ fun SettingsRootScreen(
             GroupedSection(title = "Data") {
                 SettingsRow(
                     label = "Data & storage",
-                    icon = Icons.Rounded.Storage,
+                    icon = ChatIcons.Data,
                     showChevron = true,
                     onClick = onOpenData,
                     modifier = Modifier.testTag(SettingsTestTags.Data),
                 )
                 SettingsRow(
                     label = "Encrypted backup",
-                    icon = Icons.Rounded.Backup,
+                    icon = ChatIcons.Backup,
                     showChevron = true,
                     onClick = onOpenBackup,
                     modifier = Modifier.testTag(SettingsTestTags.Backup),
@@ -199,7 +191,7 @@ fun SettingsRootScreen(
             GroupedSection(title = "About") {
                 SettingsRow(
                     label = "About and privacy",
-                    icon = Icons.Rounded.Info,
+                    icon = ChatIcons.Info,
                     showChevron = true,
                     onClick = onOpenAbout,
                     modifier = Modifier.testTag(SettingsTestTags.About),
@@ -281,7 +273,7 @@ fun AppearanceSettingsScreen(
                 SettingsToggleRow(
                     label = "Haptic feedback",
                     description = "Allow app haptics when system vibration is enabled.",
-                    icon = Icons.Rounded.Vibration,
+                    icon = ChatIcons.Vibration,
                     checked = settings.hapticFeedback,
                     onCheckedChange = onHapticFeedbackChanged,
                     tag = SettingsTestTags.HapticFeedback,
@@ -289,7 +281,7 @@ fun AppearanceSettingsScreen(
                 SettingsToggleRow(
                     label = "Dynamic color",
                     description = "Use the system wallpaper palette on Android 12 and later.",
-                    icon = Icons.Rounded.ColorLens,
+                    icon = ChatIcons.Sparkles,
                     checked = settings.dynamicColor,
                     onCheckedChange = onDynamicColorChanged,
                     tag = SettingsTestTags.DynamicColor,

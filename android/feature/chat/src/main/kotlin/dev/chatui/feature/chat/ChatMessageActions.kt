@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.sizeIn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -33,6 +31,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
+import dev.chatui.core.designsystem.ChatIcons
 import dev.chatui.core.designsystem.LocalDimens
 import dev.chatui.core.designsystem.rememberHaptics
 import dev.chatui.core.model.Message
@@ -149,7 +148,7 @@ fun ChatMessageActions(
                     .semantics { contentDescription = "Message actions" },
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.MoreHoriz,
+                    imageVector = ChatIcons.MoreHorizontal,
                     contentDescription = null,
                 )
             }

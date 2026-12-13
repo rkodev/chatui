@@ -7,13 +7,10 @@ import {
   type CSSProperties,
   type ReactNode,
 } from 'react'
+import { Icon } from '../../ui/Icon'
 import { Button } from '../../ui/primitives'
 import { copyText } from './clipboard'
-import {
-  highlightCode,
-  normalizeLanguage,
-  type HighlightedCode,
-} from './highlighter'
+import { highlightCode, normalizeLanguage, type HighlightedCode } from './highlighter'
 import './chat.css'
 
 export interface CodeBlockProps {
@@ -141,14 +138,11 @@ export function CodeBlock({ code, language, inline = false }: CodeBlockProps) {
             aria-pressed={wrap}
             aria-label={wrap ? 'Disable line wrapping' : 'Wrap long lines'}
           >
+            <Icon name="wrap" size={14} />
             {wrap ? 'No wrap' : 'Wrap lines'}
           </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={handleCopy}
-            aria-label="Copy code"
-          >
+          <Button variant="ghost" size="sm" onClick={handleCopy} aria-label="Copy code">
+            <Icon name={copied ? 'check' : 'copy'} size={14} />
             {copied ? 'Copied' : 'Copy'}
           </Button>
         </div>

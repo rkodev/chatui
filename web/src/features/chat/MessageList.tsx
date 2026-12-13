@@ -8,6 +8,7 @@ import {
   type UIEvent,
 } from 'react'
 import type { Conversation, Message } from '../../domain'
+import { Icon } from '../../ui/Icon'
 import { Button } from '../../ui/primitives'
 import { MessageItem } from './MessageItem'
 import { StreamingMessage } from './StreamingMessage'
@@ -218,12 +219,8 @@ export function MessageList({
       <div ref={contentRef} className="message-list__content">
         {nextCursor !== null && (
           <div className="message-list__older">
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={handleLoadOlder}
-              disabled={loadingOlder}
-            >
+            <Button variant="secondary" size="sm" onClick={handleLoadOlder} disabled={loadingOlder}>
+              <Icon name="history" size={14} />
               {loadingOlder ? 'Loading older messages…' : 'Load older messages'}
             </Button>
           </div>

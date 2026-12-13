@@ -14,10 +14,10 @@ type SettingsPath =
 const SETTINGS_LINKS: Array<{ to: SettingsPath; label: string; icon: IconName }> = [
   { to: '/settings/appearance', label: 'Appearance', icon: 'sun' },
   { to: '/settings/chat', label: 'Chat defaults', icon: 'sliders' },
-  { to: '/settings/providers', label: 'Providers', icon: 'plug' },
+  { to: '/settings/providers', label: 'Providers', icon: 'providers' },
   { to: '/settings/models', label: 'Models', icon: 'layers' },
-  { to: '/settings/data', label: 'Data', icon: 'database' },
-  { to: '/settings/backup', label: 'Backup', icon: 'cloud' },
+  { to: '/settings/data', label: 'Data', icon: 'data' },
+  { to: '/settings/backup', label: 'Backup', icon: 'backup' },
   { to: '/settings/about', label: 'About', icon: 'info' },
 ]
 
