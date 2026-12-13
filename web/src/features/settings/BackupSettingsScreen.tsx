@@ -8,6 +8,7 @@ import {
   type BackupFormValues,
   type BackupSettingsServiceLike,
 } from './backupSettingsService'
+import { Icon } from '../../ui/Icon'
 import { formatBytes } from './formatBytes'
 import './settings.css'
 
@@ -73,7 +74,11 @@ export function BackupSettingsScreen({ service }: BackupSettingsScreenProps = {}
   const [refreshKey, setRefreshKey] = useState(0)
   const serviceState = service ?? createdService
   const isLoading = service === undefined && loading
-  const { status, error: statusError, refresh } = useBackupStatus(serviceState, {
+  const {
+    status,
+    error: statusError,
+    refresh,
+  } = useBackupStatus(serviceState, {
     refreshKey,
   })
 
@@ -156,17 +161,11 @@ export function BackupSettingsScreen({ service }: BackupSettingsScreenProps = {}
     }
   }, [serviceState])
 
-  function updateField<K extends keyof BackupFormValues>(
-    key: K,
-    value: BackupFormValues[K],
-  ) {
+  function updateField<K extends keyof BackupFormValues>(key: K, value: BackupFormValues[K]) {
     setForm((current) => ({ ...current, [key]: value }))
   }
 
-  async function runAction(
-    kind: string,
-    action: () => Promise<string | void>,
-  ): Promise<void> {
+  async function runAction(kind: string, action: () => Promise<string | void>): Promise<void> {
     if (busy !== null) {
       return
     }
@@ -300,8 +299,8 @@ export function BackupSettingsScreen({ service }: BackupSettingsScreenProps = {}
       <div className="settings-screen__panel">
         <h3>Client-side encryption</h3>
         <p>
-          Backups are encrypted on this device before upload. Storage credentials and the
-          passphrase stay client-side and are never sent to ChatUI or roksky servers.
+          Backups are encrypted on this device before upload. Storage credentials and the passphrase
+          stay client-side and are never sent to ChatUI or roksky servers.
         </p>
         <p className="settings-screen__warning" role="note">
           If you lose your passphrase, you lose access to your backup. ChatUI cannot recover it.
@@ -541,9 +540,7 @@ export function BackupSettingsScreen({ service }: BackupSettingsScreenProps = {}
                     spellCheck={false}
                     value={form.serviceAccountJson ?? ''}
                     disabled={busy !== null}
-                    onChange={(event) =>
-                      updateField('serviceAccountJson', event.target.value)
-                    }
+                    onChange={(event) => updateField('serviceAccountJson', event.target.value)}
                   />
                 </label>
               </>
@@ -669,6 +666,7 @@ export function BackupSettingsScreen({ service }: BackupSettingsScreenProps = {}
                 disabled={busy !== null}
                 onClick={() => void handleTestConnection()}
               >
+                <Icon name="refresh" size={15} />
                 {busy === 'test' ? 'Testing…' : 'Test connection'}
               </button>
               <button
@@ -677,6 +675,7 @@ export function BackupSettingsScreen({ service }: BackupSettingsScreenProps = {}
                 disabled={busy !== null}
                 onClick={handleSave}
               >
+                <Icon name="check" size={15} />
                 {busy === 'save' ? 'Saving…' : 'Save configuration'}
               </button>
             </div>
@@ -743,6 +742,7 @@ export function BackupSettingsScreen({ service }: BackupSettingsScreenProps = {}
                 disabled={busy !== null || !enabled}
                 onClick={handleBackupNow}
               >
+                <Icon name="backup" size={15} />
                 {busy === 'backup' ? 'Backing up…' : 'Back up now'}
               </button>
               <button
@@ -751,6 +751,7 @@ export function BackupSettingsScreen({ service }: BackupSettingsScreenProps = {}
                 disabled={busy !== null}
                 onClick={handleRestoreMerge}
               >
+                <Icon name="file-download" size={15} />
                 {busy === 'restore' ? 'Restoring…' : 'Restore from backup (merge)'}
               </button>
             </div>
@@ -777,6 +778,7 @@ export function BackupSettingsScreen({ service }: BackupSettingsScreenProps = {}
                 disabled={busy !== null || replacePhrase !== RESTORE_REPLACE_CONFIRMATION}
                 onClick={handleRestoreReplace}
               >
+                <Icon name="file-download" size={15} />
                 {busy === 'replace' ? 'Replacing…' : 'Replace local data'}
               </button>
             </div>
@@ -800,6 +802,7 @@ export function BackupSettingsScreen({ service }: BackupSettingsScreenProps = {}
                 disabled={busy !== null || deletePhrase !== DELETE_REMOTE_CONFIRMATION}
                 onClick={handleDeleteRemote}
               >
+                <Icon name="trash" size={15} />
                 {busy === 'delete' ? 'Deleting…' : 'Delete remote backup'}
               </button>
             </div>

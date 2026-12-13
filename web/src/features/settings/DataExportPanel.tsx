@@ -6,6 +6,7 @@ import {
   type ExportArtifact,
   type ExportServiceLike,
 } from './exportService'
+import { Icon } from '../../ui/Icon'
 import './settings.css'
 
 export interface DataExportPanelProps {
@@ -122,6 +123,7 @@ export function DataExportPanel({ service, download = downloadTextFile }: DataEx
           onClick={handleExportAll}
           disabled={busy !== null}
         >
+          <Icon name="file-upload" size={15} />
           {busy === 'archive' ? 'Preparing archive…' : 'Export all data (JSON)'}
         </button>
       </div>
@@ -166,6 +168,7 @@ export function DataExportPanel({ service, download = downloadTextFile }: DataEx
               onClick={() => handleExportConversation('json')}
               disabled={busy !== null}
             >
+              <Icon name="file-upload" size={15} />
               {busy === 'json' ? 'Preparing JSON…' : 'Export conversation (JSON)'}
             </button>
             <button
@@ -174,6 +177,7 @@ export function DataExportPanel({ service, download = downloadTextFile }: DataEx
               onClick={() => handleExportConversation('markdown')}
               disabled={busy !== null}
             >
+              <Icon name="file-upload" size={15} />
               {busy === 'markdown' ? 'Preparing Markdown…' : 'Export conversation (Markdown)'}
             </button>
           </div>

@@ -7,6 +7,7 @@ import {
   useProviderManagement,
   type ManualModelInput,
 } from '../providers'
+import { Icon } from '../../ui/Icon'
 import type { SettingsDefaults } from './settingsService'
 import './settings.css'
 
@@ -143,8 +144,7 @@ export function ModelsSettingsScreen() {
     return <p role="status">Loading models…</p>
   }
 
-  const defaultProvider =
-    providers.find((provider) => provider.id === defaults.providerId) ?? null
+  const defaultProvider = providers.find((provider) => provider.id === defaults.providerId) ?? null
   const defaultModel = models.find((model) => model.id === defaults.modelId) ?? null
   const pinnedCount = models.filter((model) => model.pinned).length
   const hiddenCount = models.filter((model) => model.hidden).length
@@ -154,6 +154,7 @@ export function ModelsSettingsScreen() {
       <header className="models-settings__header">
         <h2 id="models-settings-title">Models</h2>
         <Link to="/settings/providers" className="providers-screen__link">
+          <Icon name="providers" size={15} />
           Manage providers
         </Link>
       </header>
@@ -172,8 +173,8 @@ export function ModelsSettingsScreen() {
 
       {providers.length === 0 && (
         <p>
-          No provider is configured. <Link to="/settings/providers/new">Add OpenRouter</Link>{' '}
-          before choosing a default model.
+          No provider is configured. <Link to="/settings/providers/new">Add OpenRouter</Link> before
+          choosing a default model.
         </p>
       )}
 
@@ -195,6 +196,7 @@ export function ModelsSettingsScreen() {
                 className="ui-button ui-button--primary ui-button--md"
                 onClick={() => openDialog(false)}
               >
+                <Icon name="sparkles" size={15} />
                 Choose default model
               </button>
               <button
@@ -202,6 +204,7 @@ export function ModelsSettingsScreen() {
                 className="ui-button ui-button--secondary ui-button--md"
                 onClick={() => openDialog(true)}
               >
+                <Icon name="sliders" size={15} />
                 Manage models
               </button>
             </div>
@@ -213,8 +216,8 @@ export function ModelsSettingsScreen() {
               {models.length} models cached · {pinnedCount} pinned · {hiddenCount} hidden
             </p>
             <p className="models-settings__muted">
-              Pin models to keep them at the top of the picker. Hidden models stay
-              selectable but are removed from the normal picker.
+              Pin models to keep them at the top of the picker. Hidden models stay selectable but
+              are removed from the normal picker.
             </p>
             <div className="models-settings__actions">
               <button
@@ -222,6 +225,7 @@ export function ModelsSettingsScreen() {
                 className="ui-button ui-button--secondary ui-button--md"
                 onClick={() => openDialog(true)}
               >
+                <Icon name="sliders" size={15} />
                 Pin, hide, or add models
               </button>
             </div>

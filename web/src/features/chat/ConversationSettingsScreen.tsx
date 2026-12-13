@@ -9,6 +9,7 @@ import {
   DialogDescription,
   DialogTitle,
 } from '../../ui/primitives'
+import { Icon } from '../../ui/Icon'
 import {
   ConversationModelControl,
   ConversationRoutingControls,
@@ -445,9 +446,11 @@ export function ConversationSettingsScreen({
         <h3 id="settings-data-heading">Conversation data</h3>
         <div className="conversation-settings__actions">
           <Button variant="secondary" disabled>
+            <Icon name="file-upload" size={15} />
             Export conversation (M2-04)
           </Button>
           <Button variant="danger" onClick={() => setConfirmDelete(true)}>
+            <Icon name="trash" size={15} />
             Delete conversation
           </Button>
         </div>
@@ -465,9 +468,13 @@ export function ConversationSettingsScreen({
           </DialogDescription>
           <div className="conversation-settings__actions">
             <DialogClose asChild>
-              <Button variant="secondary">Cancel</Button>
+              <Button variant="secondary">
+                <Icon name="close" size={15} />
+                Cancel
+              </Button>
             </DialogClose>
             <Button variant="danger" onClick={handleDelete}>
+              <Icon name="trash" size={15} />
               Delete
             </Button>
           </div>

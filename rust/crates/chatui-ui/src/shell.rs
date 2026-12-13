@@ -551,6 +551,7 @@ slint::slint! {
 
             Button {
                 text: "Keyboard shortcuts";
+                icon-kind: 8;
                 quiet: true;
                 dark: root.dark;
                 horizontal-stretch: 1;
@@ -559,6 +560,7 @@ slint::slint! {
 
             if (root.show-close) : Button {
                 text: "Close navigation";
+                icon-kind: 9;
                 clicked => { root.close-drawer(); }
             }
         }
@@ -663,6 +665,7 @@ slint::slint! {
                     }
                     Button {
                         text: "Dismiss";
+                        icon-kind: 9;
                         dark: root.dark;
                         quiet: true;
                         clicked => { root.dismiss-notice(); }
@@ -939,6 +942,7 @@ slint::slint! {
                     spacing: root.density.space-2;
                     Button {
                         text: "Menu";
+                        icon-kind: 36;
                         enabled: root.navigation-enabled;
                         accessible-label: "Toggle navigation";
                         clicked => { root.toggle-sidebar(); }
@@ -1054,6 +1058,7 @@ slint::slint! {
                         Rectangle { horizontal-stretch: 1; }
                         close-models := Button {
                             text: "Close models";
+                            icon-kind: 9;
                             dark: root.dark;
                             quiet: true;
                             clicked => { root.show-models = false; }
@@ -1104,6 +1109,7 @@ slint::slint! {
 
                     Button {
                         text: "Close";
+                        icon-kind: 9;
                         clicked => { root.shortcuts-help-open = false; }
                     }
                 }

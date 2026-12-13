@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
@@ -157,7 +155,7 @@ fun SettingsRow(
             if (showChevron) {
                 Spacer(Modifier.width(dimens.space2))
                 Icon(
-                    imageVector = Icons.Rounded.ChevronRight,
+                    imageVector = ChatIcons.ChevronRight,
                     contentDescription = null,
                     tint = colors.fgMuted,
                     modifier = Modifier.size(20.dp),

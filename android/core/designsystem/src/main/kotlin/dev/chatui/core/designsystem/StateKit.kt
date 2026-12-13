@@ -17,9 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ErrorOutline
-import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -146,7 +143,7 @@ fun ErrorState(
     title: String,
     modifier: Modifier = Modifier,
     body: String? = null,
-    icon: ImageVector = Icons.Rounded.ErrorOutline,
+    icon: ImageVector = ChatIcons.Alert,
     retryLabel: String = "Retry",
     retryModifier: Modifier = Modifier,
     onRetry: (() -> Unit)? = null,
@@ -189,10 +186,10 @@ fun InlineBanner(
         BannerSeverity.Error -> colors.danger
     }
     val icon = when (severity) {
-        BannerSeverity.Info -> Icons.Rounded.Info
-        BannerSeverity.Success -> Icons.Rounded.Info
-        BannerSeverity.Warning -> Icons.Rounded.Info
-        BannerSeverity.Error -> Icons.Rounded.ErrorOutline
+        BannerSeverity.Info -> ChatIcons.Info
+        BannerSeverity.Success -> ChatIcons.Check
+        BannerSeverity.Warning -> ChatIcons.Alert
+        BannerSeverity.Error -> ChatIcons.Alert
     }
     Row(
         modifier = modifier

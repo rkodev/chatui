@@ -210,6 +210,7 @@ slint::slint! {
                                 }
                                 Button {
                                     text: "Connect OpenRouter";
+                                    icon-kind: 46;
                                     primary: true;
                                     dark: root.dark;
                                     horizontal-stretch: 1;
@@ -217,6 +218,7 @@ slint::slint! {
                                 }
                                 Button {
                                     text: "Get an API key";
+                                    icon-kind: 42;
                                     quiet: true;
                                     dark: root.dark;
                                     horizontal-stretch: 1;
@@ -258,6 +260,7 @@ slint::slint! {
                                 }
                                 Button {
                                     text: root.step == 2 ? "Verifying connection..." : root.step == 3 ? "Try connecting again" : "Connect and continue";
+                                    icon-kind: 14;
                                     primary: true;
                                     dark: root.dark;
                                     horizontal-stretch: 1;
@@ -266,6 +269,7 @@ slint::slint! {
                                 }
                                 if (root.can-skip) : Button {
                                     text: "Skip";
+                                    icon-kind: 9;
                                     quiet: true;
                                     dark: root.dark;
                                     clicked => { root.skip(); }
@@ -294,6 +298,7 @@ slint::slint! {
                                 }
                                 Button {
                                     text: "Get an API key";
+                                    icon-kind: 42;
                                     quiet: true;
                                     dark: root.dark;
                                     clicked => { root.open-key-portal(); }
@@ -316,6 +321,7 @@ slint::slint! {
                                 if (!root.default-model-notice.is-empty) : Text { text: root.default-model-notice; wrap: word-wrap; }
                                 Button {
                                     text: "Start chatting";
+                                    icon-kind: 0;
                                     primary: true;
                                     dark: root.dark;
                                     horizontal-stretch: 1;

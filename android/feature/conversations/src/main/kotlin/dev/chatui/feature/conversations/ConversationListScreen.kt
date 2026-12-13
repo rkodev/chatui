@@ -37,6 +37,7 @@ import androidx.compose.material3.DrawerState
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
@@ -63,7 +64,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
@@ -75,6 +75,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import dev.chatui.core.designsystem.BannerSeverity
+import dev.chatui.core.designsystem.ChatIcons
 import dev.chatui.core.designsystem.EmptyState
 import dev.chatui.core.designsystem.ErrorState
 import dev.chatui.core.designsystem.InlineBanner
@@ -245,6 +246,7 @@ fun ConversationListScreen(
                     PrimaryButton(
                         text = "New chat",
                         onClick = onNewChat,
+                        icon = ChatIcons.Plus,
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag(ConversationListTestTags.NewChat),
@@ -298,7 +300,11 @@ fun ConversationListScreen(
                                             contentDescription = "Clear search"
                                         },
                                 ) {
-                                    Text("×", modifier = Modifier.clearAndSetSemantics {})
+                                    Icon(
+                                        imageVector = ChatIcons.Close,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(18.dp),
+                                    )
                                 }
                             }
                         },
@@ -358,6 +364,7 @@ fun ConversationListScreen(
                         EmptyState(
                             title = "No matches",
                             body = "Try a different search term.",
+                            icon = ChatIcons.Search,
                             modifier = Modifier.testTag(
                                 ConversationListTestTags.SearchEmpty,
                             ),
@@ -688,7 +695,11 @@ private fun ConversationRow(
                             contentDescription = "Conversation actions"
                         },
                 ) {
-                    Text("⋯", modifier = Modifier.clearAndSetSemantics {})
+                    Icon(
+                        imageVector = ChatIcons.MoreHorizontal,
+                        contentDescription = null,
+                        modifier = Modifier.size(20.dp),
+                    )
                 }
                 DropdownMenu(
                     expanded = menuExpanded,
@@ -696,6 +707,13 @@ private fun ConversationRow(
                 ) {
                     DropdownMenuItem(
                         text = { Text(if (conversation.pinned) "Unpin" else "Pin") },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = ChatIcons.Pin,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        },
                         onClick = {
                             menuExpanded = false
                             onTogglePin()
@@ -708,6 +726,13 @@ private fun ConversationRow(
                         text = {
                             Text(if (conversation.archived) "Unarchive" else "Archive")
                         },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = ChatIcons.Archive,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        },
                         onClick = {
                             menuExpanded = false
                             onToggleArchive()
@@ -718,6 +743,13 @@ private fun ConversationRow(
                     )
                     DropdownMenuItem(
                         text = { Text("Rename") },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = ChatIcons.Pen,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        },
                         onClick = {
                             menuExpanded = false
                             onRename()
@@ -728,6 +760,13 @@ private fun ConversationRow(
                     )
                     DropdownMenuItem(
                         text = { Text("Delete") },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = ChatIcons.Trash,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        },
                         onClick = {
                             menuExpanded = false
                             onDelete()
@@ -753,6 +792,7 @@ private fun ConversationEmptyState(
         } else {
             "Start a chat to see it in your history."
         },
+        icon = if (archived) ChatIcons.Archive else ChatIcons.Chat,
         modifier = Modifier.testTag(ConversationListTestTags.Empty),
     )
 }

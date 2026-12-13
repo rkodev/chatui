@@ -124,6 +124,7 @@ slint::slint! {
                 }
                 Button {
                     text: root.loading ? "Refreshing..." : "Refresh";
+                    icon-kind: 22;
                     enabled: !root.loading && !root.selection-pending && root.provider-labels.length > 0;
                     clicked => { root.refresh(); }
                 }
@@ -161,7 +162,7 @@ slint::slint! {
                         wrap: word-wrap;
                     }
                     if (!root.error-details.is-empty) : Text { text: root.error-details; wrap: word-wrap; color: Design.colors(root.dark).muted; }
-                    Button { text: "Retry"; clicked => { root.retry(); } }
+                    Button { text: "Retry"; icon-kind: 22; clicked => { root.retry(); } }
                 }
             }
 
@@ -227,6 +228,7 @@ slint::slint! {
                                     Button {
                                         visible: !root.picker-mode;
                                         text: row.pinned ? "Unpin" : "Pin";
+                                        icon-kind: 35;
                                         quiet: true;
                                         enabled: !root.loading && !root.selection-pending;
                                         clicked => { root.pin-model(row.id, !row.pinned); }
@@ -234,6 +236,7 @@ slint::slint! {
                                     Button {
                                         visible: !root.picker-mode;
                                         text: row.hidden ? "Unhide" : "Hide";
+                                        icon-kind: row.hidden ? 23 : 24;
                                         quiet: true;
                                         enabled: !root.loading && !root.selection-pending;
                                         clicked => { root.hide-model(row.id, !row.hidden); }
@@ -241,6 +244,7 @@ slint::slint! {
                                     Rectangle { horizontal-stretch: 1; }
                                     Button {
                                         text: root.picker-mode ? (row.id == root.selected-model-id ? "Selected" : "Use model") : (row.is-default ? "Default" : "Set default");
+                                        icon-kind: 14;
                                         primary: true;
                                         enabled: !root.loading && !root.selection-pending && !row.hidden && (root.picker-mode ? row.id != root.selected-model-id : !row.is-default);
                                         clicked => { root.set-default(row.id); }
@@ -248,6 +252,7 @@ slint::slint! {
                                 }
                                 if (!row.docs-url.is-empty && !root.picker-mode) : Button {
                                     text: "Provider documentation";
+                                    icon-kind: 42;
                                     quiet: true;
                                     align-left: true;
                                     clicked => { root.open-docs(row.docs-url); }
@@ -290,8 +295,8 @@ slint::slint! {
                 }
                 HorizontalLayout {
                     spacing: 8px;
-                    Button { text: "Add model"; primary: true; clicked => { root.save-manual(); } }
-                    Button { text: "Cancel"; clicked => { root.cancel-manual(); } }
+                    Button { text: "Add model"; icon-kind: 5; primary: true; clicked => { root.save-manual(); } }
+                    Button { text: "Cancel"; icon-kind: 9; clicked => { root.cancel-manual(); } }
                 }
             }
                 }
@@ -301,17 +306,20 @@ slint::slint! {
                 spacing: 8px;
                 if (root.provider-labels.length == 0) : Button {
                     text: "Connect a provider";
+                    icon-kind: 2;
                     primary: true;
                     clicked => { root.open-providers(); }
                 }
                 if (root.provider-labels.length > 0 && !root.manual-visible) : Button {
                     text: root.picker-mode ? "Manage models" : "Choose a model";
+                    icon-kind: 45;
                     quiet: true;
                     clicked => { root.toggle-picker-mode(!root.picker-mode); }
                 }
                 Rectangle { horizontal-stretch: 1; }
                 if (!root.picker-mode && !root.manual-visible) : Button {
                     text: "Add model manually";
+                    icon-kind: 5;
                     enabled: !root.loading && !root.selection-pending && root.provider-labels.length > 0;
                     clicked => { root.open-manual(); }
                 }

@@ -1,12 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Message } from '../../domain'
-import {
-  Button,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from '../../ui/primitives'
+import { Icon } from '../../ui/Icon'
+import { Button, Dialog, DialogContent, DialogDescription, DialogTitle } from '../../ui/primitives'
 import { copyText } from './clipboard'
 import { messageText } from './messageText'
 import './chat.css'
@@ -86,6 +81,7 @@ export function MessageActions({
   return (
     <div className="message__actions" role="group" aria-label="Message actions">
       <Button variant="ghost" size="sm" onClick={handleCopy} aria-label="Copy message">
+        <Icon name={copied ? 'check' : 'copy'} size={14} />
         {copied ? 'Copied' : 'Copy'}
       </Button>
 
@@ -96,12 +92,14 @@ export function MessageActions({
           onClick={() => onRegenerate(message)}
           aria-label="Regenerate response"
         >
+          <Icon name="refresh" size={14} />
           Regenerate
         </Button>
       )}
 
       {canEditLastUser && onEditLastUser && (
         <Button variant="ghost" size="sm" onClick={openEdit} aria-label="Edit last message">
+          <Icon name="pen" size={14} />
           Edit
         </Button>
       )}
@@ -121,9 +119,11 @@ export function MessageActions({
           />
           <div className="message-actions__dialog-actions">
             <Button variant="secondary" onClick={() => setEditing(false)}>
+              <Icon name="close" size={14} />
               Cancel
             </Button>
             <Button variant="danger" onClick={confirmEdit} disabled={draft.trim() === ''}>
+              <Icon name="pen" size={14} />
               Edit and resend
             </Button>
           </div>

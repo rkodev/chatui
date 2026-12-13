@@ -31,6 +31,7 @@ fun PrimaryButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    icon: ImageVector? = null,
 ) {
     val colors = LocalChatUiColors.current
     val dimens = LocalDimens.current
@@ -47,7 +48,21 @@ fun PrimaryButton(
             contentColor = colors.fgOnAccent,
         ),
     ) {
-        Text(text = text, style = Typography.headline)
+        if (icon != null) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(dimens.space2),
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Text(text = text, style = Typography.headline)
+            }
+        } else {
+            Text(text = text, style = Typography.headline)
+        }
     }
 }
 
@@ -58,6 +73,7 @@ fun SecondaryButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    icon: ImageVector? = null,
 ) {
     val colors = LocalChatUiColors.current
     val dimens = LocalDimens.current
@@ -71,7 +87,21 @@ fun SecondaryButton(
         shape = RoundedCornerShape(dimens.radiusMd),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.accent),
     ) {
-        Text(text = text, style = Typography.headline)
+        if (icon != null) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(dimens.space2),
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Text(text = text, style = Typography.headline)
+            }
+        } else {
+            Text(text = text, style = Typography.headline)
+        }
     }
 }
 

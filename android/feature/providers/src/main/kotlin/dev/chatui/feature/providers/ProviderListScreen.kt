@@ -15,9 +15,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -45,6 +42,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.window.SecureFlagPolicy
 import dev.chatui.core.designsystem.BannerSeverity
+import dev.chatui.core.designsystem.ChatIcons
 import dev.chatui.core.designsystem.EmptyState
 import dev.chatui.core.designsystem.ErrorState
 import dev.chatui.core.designsystem.InlineBanner
@@ -176,7 +174,7 @@ fun ProviderListScreen(
                             .heightIn(min = dimens.touchTargetMin)
                             .testTag(ProviderListTestTags.AddProvider),
                     ) {
-                        Icon(Icons.Rounded.Add, contentDescription = null)
+                        Icon(ChatIcons.Plus, contentDescription = null)
                         Text("Add provider")
                     }
                 }
@@ -345,7 +343,7 @@ private fun ProviderRow(provider: Provider, onOpen: () -> Unit, modifier: Modifi
                 Text(reported.joinToString(" · "), style = Typography.footnote, color = colors.fgSecondary)
             }
         }
-        Icon(Icons.Rounded.ChevronRight, contentDescription = null, tint = colors.fgMuted)
+        Icon(ChatIcons.ChevronRight, contentDescription = null, tint = colors.fgMuted)
     }
 }
 

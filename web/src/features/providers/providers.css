@@ -42,6 +42,9 @@
 
 .providers-screen__link,
 .provider-detail__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
   color: var(--color-accent);
   font-weight: 600;
 }

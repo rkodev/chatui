@@ -24,11 +24,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
@@ -67,6 +62,7 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import dev.chatui.core.designsystem.BannerSeverity
 import dev.chatui.core.designsystem.BrandMark
+import dev.chatui.core.designsystem.ChatIcons
 import dev.chatui.core.designsystem.EmptyState
 import dev.chatui.core.designsystem.ErrorState
 import dev.chatui.core.designsystem.InlineBanner
@@ -371,7 +367,7 @@ private fun KeyEntryForm(
                     modifier = Modifier.size(dimens.touchTargetMin).testTag(OnboardingTestTags.ShowKeyToggle),
                 ) {
                     Icon(
-                        if (keyVisible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
+                        if (keyVisible) ChatIcons.EyeOff else ChatIcons.Eye,
                         contentDescription = if (keyVisible) "Hide key" else "Show key",
                     )
                 }
@@ -385,11 +381,19 @@ private fun KeyEntryForm(
                 onClick = { clipboard.getText()?.text?.let(onApiKeyChanged) },
                 enabled = enabled,
                 modifier = Modifier.testTag(OnboardingTestTags.PasteKey),
-            ) { Text("Paste") }
+            ) {
+                Icon(ChatIcons.Paste, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(dimens.space2))
+                Text("Paste")
+            }
             TextButton(
                 onClick = { uriHandler.openUri("https://openrouter.ai/keys") },
                 modifier = Modifier.testTag(OnboardingTestTags.HelpLink),
-            ) { Text("Where do I find this?") }
+            ) {
+                Icon(ChatIcons.ExternalLink, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(dimens.space2))
+                Text("Where do I find this?")
+            }
         }
         Button(
             onClick = onConnect,
@@ -405,6 +409,12 @@ private fun KeyEntryForm(
                 )
                 Spacer(Modifier.width(dimens.space2))
             }
+            Icon(
+                imageVector = if (state.connected) ChatIcons.Check else ChatIcons.Plug,
+                contentDescription = null,
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(Modifier.width(dimens.space2))
             Text(when {
                 state.testing -> "Connecting..."
                 state.connected -> "Connected"
@@ -432,7 +442,11 @@ private fun KeyEntryForm(
             onClick = onBack,
             enabled = enabled,
             modifier = Modifier.testTag(OnboardingTestTags.BackButton),
-        ) { Text("Back") }
+        ) {
+            Icon(ChatIcons.ArrowLeft, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(Modifier.width(dimens.space2))
+            Text("Back")
+        }
     }
 }
 
@@ -567,7 +581,7 @@ private fun OnboardingDisclosure(
     ) {
         Text(title, modifier = Modifier.weight(1f))
         Icon(
-            if (expanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+            if (expanded) ChatIcons.ChevronUp else ChatIcons.ChevronDown,
             contentDescription = null,
         )
     }
@@ -620,7 +634,11 @@ private fun OnboardingBackupStep(
                 enabled = state.connected,
                 modifier = Modifier.fillMaxWidth().heightIn(min = dimens.touchTargetMin)
                     .testTag(OnboardingTestTags.StartChattingButton),
-            ) { Text("Start chatting") }
+            ) {
+                Icon(ChatIcons.Chat, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(dimens.space2))
+                Text("Start chatting")
+            }
         }
         item {
             TextButton(
@@ -628,7 +646,11 @@ private fun OnboardingBackupStep(
                 enabled = state.connected && backupService != null,
                 modifier = Modifier.fillMaxWidth().focusRequester(setupFocus)
                     .heightIn(min = dimens.touchTargetMin).testTag(OnboardingTestTags.BackupSetup),
-            ) { Text("Set up backup") }
+            ) {
+                Icon(ChatIcons.Backup, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(dimens.space2))
+                Text("Set up backup")
+            }
         }
         item {
             TextButton(
@@ -636,7 +658,11 @@ private fun OnboardingBackupStep(
                 enabled = state.connected,
                 modifier = Modifier.fillMaxWidth().heightIn(min = dimens.touchTargetMin)
                     .testTag(OnboardingTestTags.BackupSkip),
-            ) { Text("Skip for now") }
+            ) {
+                Icon(ChatIcons.Close, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(dimens.space2))
+                Text("Skip for now")
+            }
         }
         state.notice?.let { notice ->
             item { Text(notice, modifier = Modifier.testTag(OnboardingTestTags.Notice)) }

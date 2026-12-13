@@ -4,9 +4,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -47,7 +44,7 @@ fun Stepper(
                 .pressScale(decreaseInteraction),
         ) {
             Icon(
-                imageVector = Icons.Rounded.Remove,
+                imageVector = ChatIcons.Minus,
                 contentDescription = "Decrease",
                 tint = colors.fgPrimary,
             )
@@ -71,7 +68,7 @@ fun Stepper(
                 .pressScale(increaseInteraction),
         ) {
             Icon(
-                imageVector = Icons.Rounded.Add,
+                imageVector = ChatIcons.Plus,
                 contentDescription = "Increase",
                 tint = colors.fgPrimary,
             )

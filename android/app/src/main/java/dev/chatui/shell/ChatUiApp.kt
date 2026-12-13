@@ -9,16 +9,14 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Menu
-import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDrawerState
@@ -50,6 +48,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import dagger.hilt.android.EntryPointAccessors
 import dev.chatui.core.datastore.settings.AndroidSettings
+import dev.chatui.core.designsystem.ChatIcons
 import dev.chatui.core.designsystem.ChatUiScaffold
 import dev.chatui.core.designsystem.ChatUiSnackbarHost
 import dev.chatui.core.designsystem.ChatUiTheme
@@ -395,7 +394,7 @@ fun ShellScaffold(
                             chat -> {
                                 {
                                     IconAction(
-                                        icon = Icons.Rounded.Menu,
+                                        icon = ChatIcons.Menu,
                                         contentDescription = "Open navigation",
                                         onClick = { scope.launch { drawerState.open() } },
                                         modifier = Modifier.testTag(ShellTestTags.MenuButton),
@@ -406,7 +405,7 @@ fun ShellScaffold(
                             else -> {
                                 {
                                     IconAction(
-                                        icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                                        icon = ChatIcons.ArrowLeft,
                                         contentDescription = "Back",
                                         onClick = {
                                             if (backDispatcher != null) {
@@ -426,7 +425,7 @@ fun ShellScaffold(
                             if (!isolated) {
                                 Box {
                                     IconAction(
-                                        icon = Icons.Rounded.MoreVert,
+                                        icon = ChatIcons.MoreVertical,
                                         contentDescription = "More",
                                         onClick = { moreMenuExpanded = true },
                                         modifier = Modifier
@@ -448,6 +447,13 @@ fun ShellScaffold(
                                                 DropdownMenuItem(
                                                     text = { Text("Conversation settings") },
                                                     onClick = { dismiss(); openSettings() },
+                                                    leadingIcon = {
+                                                        Icon(
+                                                            imageVector = ChatIcons.Sliders,
+                                                            contentDescription = null,
+                                                            modifier = Modifier.size(18.dp),
+                                                        )
+                                                    },
                                                     modifier = Modifier.testTag(ChatScreenTestTags.ConversationSettings),
                                                 )
                                             }
@@ -455,31 +461,73 @@ fun ShellScaffold(
                                                 DropdownMenuItem(
                                                     text = { Text("Share as text") },
                                                     onClick = { dismiss(); share(ConversationShareFormat.TEXT) },
+                                                    leadingIcon = {
+                                                        Icon(
+                                                            imageVector = ChatIcons.ExternalLink,
+                                                            contentDescription = null,
+                                                            modifier = Modifier.size(18.dp),
+                                                        )
+                                                    },
                                                     modifier = Modifier.testTag(ChatScreenTestTags.ShareText),
                                                 )
                                                 DropdownMenuItem(
                                                     text = { Text("Share as Markdown") },
                                                     onClick = { dismiss(); share(ConversationShareFormat.MARKDOWN) },
+                                                    leadingIcon = {
+                                                        Icon(
+                                                            imageVector = ChatIcons.ExternalLink,
+                                                            contentDescription = null,
+                                                            modifier = Modifier.size(18.dp),
+                                                        )
+                                                    },
                                                     modifier = Modifier.testTag(ChatScreenTestTags.ShareMarkdown),
                                                 )
                                             }
                                             DropdownMenuItem(
                                                 text = { Text("New chat") },
                                                 onClick = { dismiss(); actions.onNewChat() },
+                                                leadingIcon = {
+                                                    Icon(
+                                                        imageVector = ChatIcons.Plus,
+                                                        contentDescription = null,
+                                                        modifier = Modifier.size(18.dp),
+                                                    )
+                                                },
                                             )
                                         } else if (historyRoot) {
                                             DropdownMenuItem(
                                                 text = { Text("Providers") },
                                                 onClick = { dismiss(); navigate(ShellDestination.Providers.route) },
+                                                leadingIcon = {
+                                                    Icon(
+                                                        imageVector = ChatIcons.Providers,
+                                                        contentDescription = null,
+                                                        modifier = Modifier.size(18.dp),
+                                                    )
+                                                },
                                             )
                                             DropdownMenuItem(
                                                 text = { Text("App settings") },
                                                 onClick = { dismiss(); navigate(ShellDestination.Settings.route) },
+                                                leadingIcon = {
+                                                    Icon(
+                                                        imageVector = ChatIcons.Settings,
+                                                        contentDescription = null,
+                                                        modifier = Modifier.size(18.dp),
+                                                    )
+                                                },
                                             )
                                         }
                                         DropdownMenuItem(
                                             text = { Text("Keyboard shortcuts") },
                                             onClick = { dismiss(); helpOpen = true },
+                                            leadingIcon = {
+                                                Icon(
+                                                    imageVector = ChatIcons.Keyboard,
+                                                    contentDescription = null,
+                                                    modifier = Modifier.size(18.dp),
+                                                )
+                                            },
                                             modifier = Modifier.testTag(ShellTestTags.ShortcutHelpButton),
                                         )
                                     }

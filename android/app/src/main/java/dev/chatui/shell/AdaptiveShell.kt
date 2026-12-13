@@ -17,12 +17,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Chat
-import androidx.compose.material.icons.rounded.Backup
-import androidx.compose.material.icons.rounded.Extension
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material3.DrawerState
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.HorizontalDivider
@@ -36,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -43,6 +38,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import dev.chatui.core.designsystem.BrandMark
+import dev.chatui.core.designsystem.ChatIcons
 import dev.chatui.core.designsystem.LocalChatUiColors
 import dev.chatui.core.designsystem.LocalDimens
 import dev.chatui.core.designsystem.PrimaryButton
@@ -191,11 +188,34 @@ fun ShellSidebar(
                 modifier = Modifier.weight(1f),
                 header = {
                     Column(verticalArrangement = Arrangement.spacedBy(dimens.densitySpace2)) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(dimens.space2),
+                        ) {
+                            BrandMark(
+                                size = 36.dp,
+                                color = colors.accent,
+                                modifier = Modifier.clearAndSetSemantics {},
+                            )
+                            Column {
+                                Text(
+                                    text = "ChatUI",
+                                    style = Typography.title3,
+                                    color = colors.fgPrimary,
+                                )
+                                Text(
+                                    text = "Your models. Your space.",
+                                    style = Typography.footnote,
+                                    color = colors.fgMuted,
+                                )
+                            }
+                        }
                         Text("Chats", style = Typography.title2, color = colors.fgPrimary)
                         if (onNewChat != null) {
                             PrimaryButton(
                                 text = "New chat",
                                 onClick = onNewChat,
+                                icon = ChatIcons.Plus,
                                 modifier = Modifier.fillMaxWidth().testTag(ShellTestTags.NewChat),
                             )
                         }
@@ -246,31 +266,31 @@ enum class ShellSidebarDestination(
     Conversations(
         ShellDestination.Conversations.route,
         "Conversations",
-        Icons.AutoMirrored.Rounded.Chat,
+        ChatIcons.Chat,
         SidebarSection.Chats,
     ),
     Providers(
         ShellDestination.Providers.route,
         "Providers",
-        Icons.Rounded.Extension,
+        ChatIcons.Providers,
         SidebarSection.Library,
     ),
     Data(
         SettingsDestination.DATA,
         "Data",
-        Icons.Rounded.Storage,
+        ChatIcons.Data,
         SidebarSection.Library,
     ),
     Backup(
         ShellDestination.Backup.route,
         "Backup",
-        Icons.Rounded.Backup,
+        ChatIcons.Backup,
         SidebarSection.Library,
     ),
     Settings(
         ShellDestination.Settings.route,
         "Settings",
-        Icons.Rounded.Settings,
+        ChatIcons.Settings,
         SidebarSection.Settings,
     ),
     ;

@@ -1,22 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import type { Model, Provider } from '../../domain'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from '../../ui/primitives'
-import {
-  formatContextWindow,
-  formatModelPrice,
-  formatModalities,
-  isFreeModel,
-} from './format'
-import {
-  buildModelPickerGroups,
-  modelAvailability,
-  modelCapabilityChips,
-} from './modelPicker'
+import { Icon } from '../../ui/Icon'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../../ui/primitives'
+import { formatContextWindow, formatModelPrice, formatModalities, isFreeModel } from './format'
+import { buildModelPickerGroups, modelAvailability, modelCapabilityChips } from './modelPicker'
 import type { ManualModelInput } from './types'
 import './providers.css'
 
@@ -159,8 +146,8 @@ export function ModelPickerDialog({
       <DialogContent className="model-picker" onCloseAutoFocus={onCloseAutoFocus}>
         <DialogTitle>{title}</DialogTitle>
         <DialogDescription>
-          Search models, pin favourites, and review context, modalities, and price per
-          million tokens.
+          Search models, pin favourites, and review context, modalities, and price per million
+          tokens.
         </DialogDescription>
 
         <label htmlFor="model-picker-search">Search models</label>
@@ -185,9 +172,7 @@ export function ModelPickerDialog({
           </p>
         )}
 
-        {groups.length === 0 && (
-          <p className="model-picker__empty">No models match your search.</p>
-        )}
+        {groups.length === 0 && <p className="model-picker__empty">No models match your search.</p>}
 
         <div className="model-picker__groups">
           {groups.map((group) => (
@@ -222,9 +207,7 @@ export function ModelPickerDialog({
                         </button>
                         <div className="model-row__actions">
                           {free && (
-                            <span className="model-row__badge model-row__badge--free">
-                              Free
-                            </span>
+                            <span className="model-row__badge model-row__badge--free">Free</span>
                           )}
                           {model.hidden && (
                             <span className="model-row__badge model-row__badge--warning">
@@ -238,6 +221,7 @@ export function ModelPickerDialog({
                               disabled={busy}
                               onClick={() => run(() => onPin(model, !model.pinned))}
                             >
+                              <Icon name="pin" size={14} />
                               {model.pinned ? 'Unpin' : 'Pin'}
                             </button>
                           )}
@@ -248,6 +232,7 @@ export function ModelPickerDialog({
                               disabled={busy}
                               onClick={() => run(() => onHide(model, !model.hidden))}
                             >
+                              <Icon name={model.hidden ? 'eye' : 'eye-off'} size={14} />
                               {model.hidden ? 'Unhide' : 'Hide'}
                             </button>
                           )}
@@ -331,6 +316,7 @@ export function ModelPickerDialog({
                 className="ui-button ui-button--secondary ui-button--sm"
                 disabled={busy}
               >
+                <Icon name="plus" size={14} />
                 Add model
               </button>
             </div>
@@ -345,6 +331,7 @@ export function ModelPickerDialog({
               disabled={busy}
               onClick={() => run(onRefresh)}
             >
+              <Icon name="refresh" size={14} />
               Refresh models
             </button>
           )}
@@ -354,6 +341,7 @@ export function ModelPickerDialog({
               className="ui-button ui-button--ghost ui-button--sm"
               onClick={onManage}
             >
+              <Icon name="sliders" size={14} />
               Manage models
             </button>
           )}

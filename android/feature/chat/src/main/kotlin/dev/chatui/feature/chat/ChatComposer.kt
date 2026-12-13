@@ -23,15 +23,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.ArrowUpward
-import androidx.compose.material.icons.rounded.AttachFile
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.ContentPaste
-import androidx.compose.material.icons.rounded.Image
-import androidx.compose.material.icons.rounded.InsertDriveFile
-import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -77,6 +68,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import dev.chatui.core.database.attachment.formatAttachmentSize
 import dev.chatui.core.designsystem.BannerSeverity
+import dev.chatui.core.designsystem.ChatIcons
 import dev.chatui.core.designsystem.InlineBanner
 import dev.chatui.core.designsystem.LocalChatUiColors
 import dev.chatui.core.designsystem.LocalDimens
@@ -284,10 +276,10 @@ fun ChatComposer(
                                     }
                                 },
                             ) {
-                                Icon(Icons.Rounded.Add, contentDescription = null, tint = colors.fgSecondary)
+                                Icon(ChatIcons.Plus, contentDescription = null, tint = colors.fgSecondary)
                             }
                         } else {
-                            Icon(Icons.Rounded.Add, contentDescription = null, tint = colors.fgSecondary)
+                            Icon(ChatIcons.Plus, contentDescription = null, tint = colors.fgSecondary)
                         }
                     }
 
@@ -352,10 +344,10 @@ fun ChatComposer(
                             .semantics { contentDescription = if (canStop) "Stop response" else "Send message" },
                     ) {
                         if (canStop) {
-                            Icon(Icons.Rounded.Stop, contentDescription = null, tint = colors.fgPrimary)
+                            Icon(ChatIcons.Stop, contentDescription = null, tint = colors.fgPrimary)
                         } else {
                             Icon(
-                                imageVector = Icons.Rounded.ArrowUpward,
+                                imageVector = ChatIcons.ArrowUp,
                                 contentDescription = null,
                                 tint = if (canSend) colors.fgOnAccent else colors.fgMuted,
                                 modifier = Modifier.size(28.dp).clip(CircleShape)
@@ -384,19 +376,19 @@ fun ChatComposer(
                         }
                     }
                     if (onAddPhoto != null) {
-                        SheetAction(Icons.Rounded.Image, "Photo", ChatComposerTestTags.AttachPhoto, enabled) {
+                        SheetAction(ChatIcons.Image, "Photo", ChatComposerTestTags.AttachPhoto, enabled) {
                             closeSheet()
                             onAddPhoto()
                         }
                     }
                     if (onAddFile != null) {
-                        SheetAction(Icons.Rounded.AttachFile, "File", ChatComposerTestTags.AttachFile, enabled) {
+                        SheetAction(ChatIcons.Paperclip, "File", ChatComposerTestTags.AttachFile, enabled) {
                             closeSheet()
                             onAddFile()
                         }
                     }
                     if (onPasteImage != null) {
-                        SheetAction(Icons.Rounded.ContentPaste, "Paste", ChatComposerTestTags.Paste, enabled) {
+                        SheetAction(ChatIcons.Paste, "Paste", ChatComposerTestTags.Paste, enabled) {
                             closeSheet()
                             onPasteImage()
                         }
@@ -530,7 +522,7 @@ private fun AttachmentChip(
             )
         } else {
             Icon(
-                Icons.Rounded.InsertDriveFile,
+                ChatIcons.File,
                 contentDescription = null,
                 tint = colors.fgSecondary,
                 modifier = Modifier.size(22.dp),
@@ -548,7 +540,7 @@ private fun AttachmentChip(
                     .testTag(ChatComposerTestTags.removeAttachment(attachment.id))
                     .semantics { contentDescription = "Remove ${attachment.name}" },
             ) {
-                Icon(Icons.Rounded.Close, contentDescription = null, tint = colors.fgSecondary)
+                Icon(ChatIcons.Close, contentDescription = null, tint = colors.fgSecondary)
             }
         }
     }

@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { useConfig } from '../../app/config'
 import type { Provider } from '../../domain'
+import { Icon } from '../../ui/Icon'
 import { getPreset, getPresetAvailability, providerPresets } from '../../providers/registry'
 import { CustomProviderForm } from './CustomProviderForm'
 import { formatCors } from './format'
@@ -63,6 +64,7 @@ export function ProviderListScreen() {
       <header className="providers-screen__header">
         <h2 id="providers-title">Providers</h2>
         <Link to="/settings/providers/new" className="providers-screen__link">
+          <Icon name="plus" size={15} />
           Add provider
         </Link>
       </header>
@@ -73,8 +75,8 @@ export function ProviderListScreen() {
       {providers !== null && providers.length === 0 && (
         <p>
           No providers yet. Add OpenRouter
-          {config.allowCustomProviders ? ' or a custom provider' : ''} to start chatting.
-          Your key stays on this device.
+          {config.allowCustomProviders ? ' or a custom provider' : ''} to start chatting. Your key
+          stays on this device.
         </p>
       )}
 
@@ -105,9 +107,9 @@ export function ProviderListScreen() {
       <section className="providers-screen__other" aria-labelledby="other-providers-title">
         <h3 id="other-providers-title">Other providers</h3>
         <p className="providers-screen__muted">
-          Enabled presets come from the shared contracts. Disabled presets can be
-          enabled in deployment config, and coming-later presets need a native adapter.
-          Custom providers use the form below.
+          Enabled presets come from the shared contracts. Disabled presets can be enabled in
+          deployment config, and coming-later presets need a native adapter. Custom providers use
+          the form below.
         </p>
         <ul>
           {otherPresets.map(({ preset, status }) => (

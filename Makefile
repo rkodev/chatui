@@ -76,6 +76,7 @@ contracts-install:
 contracts-check:
 	$(call require_file,scripts/validate-contracts.mjs,Contract validator is not present yet (see docs/milestones/M0-foundations.md).)
 	node scripts/validate-contracts.mjs
+	node scripts/sync-icons.mjs --check
 
 web-install:
 	$(call require_file,$(WEB_DIR)/package.json,Web scaffold is not present yet (see docs/milestones/M0-foundations.md).)

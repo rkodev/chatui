@@ -15,11 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Backup
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.FileDownload
-import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -44,6 +39,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import dev.chatui.core.designsystem.BannerSeverity
+import dev.chatui.core.designsystem.ChatIcons
 import dev.chatui.core.designsystem.GroupedList
 import dev.chatui.core.designsystem.GroupedSection
 import dev.chatui.core.designsystem.InlineBanner
@@ -246,7 +242,7 @@ fun DataSettingsScreen(
                 ) {
                     SettingsRow(
                         label = "Export all data (JSON)",
-                        icon = Icons.Rounded.FileUpload,
+                        icon = ChatIcons.FileUpload,
                         showChevron = true,
                         onClick = if (busy) null else ({
                             haptics.confirm()
@@ -264,7 +260,7 @@ fun DataSettingsScreen(
                 ) {
                     SettingsRow(
                         label = "Import data (merge)",
-                        icon = Icons.Rounded.FileDownload,
+                        icon = ChatIcons.FileDownload,
                         showChevron = true,
                         onClick = if (busy) null else ({
                             haptics.confirm()
@@ -274,7 +270,7 @@ fun DataSettingsScreen(
                     )
                     SettingsRow(
                         label = "Import data (replace)",
-                        icon = Icons.Rounded.FileDownload,
+                        icon = ChatIcons.FileDownload,
                         showChevron = true,
                         onClick = if (busy) null else ({
                             haptics.confirm()
@@ -324,7 +320,7 @@ fun DataSettingsScreen(
                 ) {
                     SettingsRow(
                         label = "Open backup settings",
-                        icon = Icons.Rounded.Backup,
+                        icon = ChatIcons.Backup,
                         showChevron = true,
                         onClick = onOpenBackup,
                         modifier = Modifier.testTag(DataSettingsTestTags.BackupButton),
@@ -421,7 +417,7 @@ private fun DangerZone(onOpenClearSheet: () -> Unit) {
             Column {
                 SettingsRow(
                     label = "Clear all data",
-                    icon = Icons.Rounded.Delete,
+                    icon = ChatIcons.Trash,
                     showChevron = true,
                     onClick = onOpenClearSheet,
                     modifier = Modifier.testTag(DataSettingsTestTags.Clear),
